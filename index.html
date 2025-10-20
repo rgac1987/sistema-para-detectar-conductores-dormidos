@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Alerta contra Microsueños</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/teachablemachine@latest/dist/teachablemachine.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Encabezado -->
+        <header class="header">
+            <h1 class="title">🚗 Sistema de Alerta contra Microsueños</h1>
+            <p class="subtitle">Detección en tiempo real para prevenir accidentes</p>
+        </header>
+
+        <!-- Controles principales -->
+        <div class="controls">
+            <button id="startBtn" class="btn btn-start">📹 Iniciar Cámara</button>
+            <button id="stopBtn" class="btn btn-stop" disabled>⏹️ Detener Cámara</button>
+        </div>
+
+        <!-- Área de video y estado -->
+        <div class="video-container">
+            <div class="video-wrapper">
+                <video id="video" autoplay muted playsinline></video>
+                <canvas id="canvas" style="display: none;"></canvas>
+            </div>
+            
+            <!-- Estado actual -->
+            <div class="status-container">
+                <div id="statusDisplay" class="status awake">
+                    <span class="status-icon">👁️</span>
+                    <span class="status-text">Despierto</span>
+                </div>
+                <div class="confidence">
+                    <span>Confianza: </span>
+                    <span id="confidence">0%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alerta visual -->
+        <div id="alertVisual" class="alert-visual hidden">
+            <div class="alert-content">
+                <h2>⚠️ ¡DESPIERTA! ⚠️</h2>
+                <p>Se ha detectado somnolencia</p>
+                <div class="pulse-ring"></div>
+            </div>
+        </div>
+
+        <!-- Información adicional -->
+        <div class="info-section">
+            <h3>ℹ️ Información del Sistema</h3>
+            <ul>
+                <li>✅ Detección en tiempo real</li>
+                <li>🔊 Alerta sonora automática</li>
+                <li>👁️ Alerta visual parpadeante</li>
+                <li>📱 Compatible con dispositivos móviles</li>
+            </ul>
+        </div>
+
+        <!-- Instrucciones -->
+        <div class="instructions">
+            <h3>📋 Instrucciones de Uso</h3>
+            <ol>
+                <li>Haz clic en "Iniciar Cámara" para comenzar</li>
+                <li>Permite el acceso a la cámara cuando se solicite</li>
+                <li>Mira hacia la cámara y mantén los ojos abiertos</li>
+                <li>El sistema detectará automáticamente tu estado</li>
+                <li>Si se detecta somnolencia, sonará una alarma</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- Audio para la alarma -->
+    <audio id="alarmSound" preload="auto">
+        <source src="alarm.mp3" type="audio/mpeg">
+        <source src="alarm.ogg" type="audio/ogg">
+    </audio>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
